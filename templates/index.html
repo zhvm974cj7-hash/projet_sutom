@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SUTOM Scraping</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .letter {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            margin: 4px;
+            line-height: 45px;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+        }
+
+        .correct {
+            background-color: red;
+        }
+
+        .present {
+            background-color: orange;
+        }
+
+        .absent {
+            background-color: lightgray;
+        }
+
+        .empty {
+            background-color: lightgray;
+        }
+
+        .grid {
+            margin-top: 20px;
+        }
+
+        form {
+            margin: 15px;
+        }
+
+        button {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        .message {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .leaderboard-link {
+            margin-top: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<h1>SUTOM</h1>
+
+<p>Première lettre : <strong>{{ first_letter }}</strong></p>
+<p>Essais : {{ attempts }} / 6</p>
+
+<!-- FORMULAIRE PRENOM -->
+{% if not username %}
+<form method="POST">
+    <input type="text" name="username" placeholder="Ton prénom" required>
+    <button type="submit">Commencer</button>
+</form>
+{% endif %}
+
+<!-- FORMULAIRE MOT -->
+{% if username and not finished %}
+<form method="POST">
+    <input type="text" name="guess" placeholder="Tape ton mot" required>
+    <button type="submit">Valider</button>
+</form>
+{% endif %}
+
+<!-- GRILLE -->
+<div class="grid">
+{% for i in range(6) %}
+    <div>
+        {% if i < history|length %}
+            {% set guess = history[i][0] %}
+            {% set result = history[i][1] %}
+            {% for j in range(word_length) %}
+                <span class="letter {{ result[j] }}">
+                    {{ guess[j] }}
+                </span>
+            {% endfor %}
+        {% else %}
+            {% for j in range(word_length) %}
+                <span class="letter empty"></span>
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endfor %}
+</div>
+
+<p class="message">{{ message }}</p>
+
+<a href="/leaderboard" class="leaderboard-link">Voir le Leaderboard</a>
+
+</body>
+</html>
